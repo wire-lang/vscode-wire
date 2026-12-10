@@ -1,0 +1,7 @@
+// A line comment.
+/// A doc comment.
+//// Not a doc comment.
+/* A block /* nested */ comment
+   over lines */
+let x = 1; /* trailing */ let y = 2; // and $ is fine here
+let z = $;

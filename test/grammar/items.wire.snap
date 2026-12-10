@@ -1,0 +1,478 @@
+>use std::stream::{Stream, Valid};
+#^^^ source.wire keyword.other.use.wire
+#   ^ source.wire
+#    ^^^ source.wire entity.name.namespace.wire
+#       ^^ source.wire punctuation.separator.namespace.wire
+#         ^^^^^^ source.wire entity.name.namespace.wire
+#               ^^ source.wire punctuation.separator.namespace.wire
+#                 ^ source.wire punctuation.section.braces.wire
+#                  ^^^^^^ source.wire entity.name.type.wire
+#                        ^ source.wire punctuation.separator.comma.wire
+#                         ^ source.wire
+#                          ^^^^^ source.wire entity.name.type.wire
+#                               ^ source.wire punctuation.section.braces.wire
+#                                ^ source.wire punctuation.terminator.statement.wire
+>use std::math::clog2 as log2;
+#^^^ source.wire keyword.other.use.wire
+#   ^ source.wire
+#    ^^^ source.wire entity.name.namespace.wire
+#       ^^ source.wire punctuation.separator.namespace.wire
+#         ^^^^ source.wire entity.name.namespace.wire
+#             ^^ source.wire punctuation.separator.namespace.wire
+#               ^^^^^ source.wire variable.other.wire
+#                    ^ source.wire
+#                     ^^ source.wire keyword.operator.as.wire
+#                       ^ source.wire
+#                        ^^^^ source.wire variable.other.wire
+#                            ^ source.wire punctuation.terminator.statement.wire
+>
+>/// A system domain.
+#^^^ source.wire comment.line.documentation.wire punctuation.definition.comment.wire
+#   ^^^^^^^^^^^^^^^^^ source.wire comment.line.documentation.wire
+>pub domain Sys {
+#^^^ source.wire keyword.other.pub.wire
+#   ^ source.wire
+#    ^^^^^^ source.wire keyword.declaration.domain.wire
+#          ^ source.wire
+#           ^^^ source.wire entity.name.type.domain.wire
+#              ^ source.wire
+#               ^ source.wire punctuation.section.braces.wire
+>    clock: clk,
+#^^^^ source.wire
+#    ^^^^^ source.wire keyword.other.clock.wire
+#         ^ source.wire punctuation.separator.colon.wire
+#          ^ source.wire
+#           ^^^ source.wire variable.other.wire
+#              ^ source.wire punctuation.separator.comma.wire
+>    reset: rst sync high,
+#^^^^ source.wire
+#    ^^^^^ source.wire keyword.other.reset.wire
+#         ^ source.wire punctuation.separator.colon.wire
+#          ^ source.wire
+#           ^^^ source.wire variable.other.wire
+#              ^ source.wire
+#               ^^^^ source.wire keyword.other.reset-kind.wire
+#                   ^ source.wire
+#                    ^^^^ source.wire keyword.other.reset-polarity.wire
+#                        ^ source.wire punctuation.separator.comma.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>
+>domain Free {
+#^^^^^^ source.wire keyword.declaration.domain.wire
+#      ^ source.wire
+#       ^^^^ source.wire entity.name.type.domain.wire
+#           ^ source.wire
+#            ^ source.wire punctuation.section.braces.wire
+>    clock: fclk,
+#^^^^ source.wire
+#    ^^^^^ source.wire keyword.other.clock.wire
+#         ^ source.wire punctuation.separator.colon.wire
+#          ^ source.wire
+#           ^^^^ source.wire variable.other.wire
+#               ^ source.wire punctuation.separator.comma.wire
+>    reset: none,
+#^^^^ source.wire
+#    ^^^^^ source.wire keyword.other.reset.wire
+#         ^ source.wire punctuation.separator.colon.wire
+#          ^ source.wire
+#           ^^^^ source.wire keyword.other.none.wire
+#               ^ source.wire punctuation.separator.comma.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>
+>const WIDTH: uint = 32;
+#^^^^^ source.wire keyword.declaration.const.wire
+#     ^ source.wire
+#      ^^^^^ source.wire variable.other.constant.wire
+#           ^ source.wire punctuation.separator.colon.wire
+#            ^ source.wire
+#             ^^^^ source.wire support.type.primitive.wire
+#                 ^ source.wire
+#                  ^ source.wire keyword.operator.assignment.wire
+#                   ^ source.wire
+#                    ^^ source.wire constant.numeric.integer.decimal.wire
+#                      ^ source.wire punctuation.terminator.statement.wire
+>type Word = u<WIDTH>;
+#^^^^ source.wire keyword.declaration.type.wire
+#    ^ source.wire
+#     ^^^^ source.wire entity.name.type.type.wire
+#         ^ source.wire
+#          ^ source.wire keyword.operator.assignment.wire
+#           ^ source.wire
+#            ^ source.wire support.type.primitive.wire
+#             ^ source.wire punctuation.definition.generic.begin.wire
+#              ^^^^^ source.wire variable.other.constant.wire
+#                   ^ source.wire punctuation.definition.generic.end.wire
+#                    ^ source.wire punctuation.terminator.statement.wire
+>
+>struct Pair<T> {
+#^^^^^^ source.wire keyword.declaration.struct.wire
+#      ^ source.wire
+#       ^^^^ source.wire entity.name.type.struct.wire
+#           ^ source.wire punctuation.definition.generic.begin.wire
+#            ^ source.wire variable.other.constant.wire
+#             ^ source.wire punctuation.definition.generic.end.wire
+#              ^ source.wire
+#               ^ source.wire punctuation.section.braces.wire
+>    #[packed] first: T,
+#^^^^ source.wire
+#    ^ source.wire meta.attribute.wire punctuation.definition.attribute.wire
+#     ^ source.wire meta.attribute.wire punctuation.definition.attribute.begin.wire
+#      ^^^^^^ source.wire meta.attribute.wire entity.other.attribute-name.wire
+#            ^ source.wire meta.attribute.wire punctuation.definition.attribute.end.wire
+#             ^ source.wire
+#              ^^^^^ source.wire variable.other.wire
+#                   ^ source.wire punctuation.separator.colon.wire
+#                    ^ source.wire
+#                     ^ source.wire variable.other.constant.wire
+#                      ^ source.wire punctuation.separator.comma.wire
+>    second: T,
+#^^^^ source.wire
+#    ^^^^^^ source.wire variable.other.wire
+#          ^ source.wire punctuation.separator.colon.wire
+#           ^ source.wire
+#            ^ source.wire variable.other.constant.wire
+#             ^ source.wire punctuation.separator.comma.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>
+>enum Op: u<2> {
+#^^^^ source.wire keyword.declaration.enum.wire
+#    ^ source.wire
+#     ^^ source.wire entity.name.type.enum.wire
+#       ^ source.wire punctuation.separator.colon.wire
+#        ^ source.wire
+#         ^ source.wire support.type.primitive.wire
+#          ^ source.wire punctuation.definition.generic.begin.wire
+#           ^ source.wire constant.numeric.integer.decimal.wire
+#            ^ source.wire punctuation.definition.generic.end.wire
+#             ^ source.wire
+#              ^ source.wire punctuation.section.braces.wire
+>    Add,
+#^^^^ source.wire
+#    ^^^ source.wire entity.name.type.wire
+#       ^ source.wire punctuation.separator.comma.wire
+>    Sub = 3,
+#^^^^ source.wire
+#    ^^^ source.wire entity.name.type.wire
+#       ^ source.wire
+#        ^ source.wire keyword.operator.assignment.wire
+#         ^ source.wire
+#          ^ source.wire constant.numeric.integer.decimal.wire
+#           ^ source.wire punctuation.separator.comma.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>
+>interface Bus<T> {
+#^^^^^^^^^ source.wire keyword.declaration.interface.wire
+#         ^ source.wire
+#          ^^^ source.wire entity.name.type.interface.wire
+#             ^ source.wire punctuation.definition.generic.begin.wire
+#              ^ source.wire variable.other.constant.wire
+#               ^ source.wire punctuation.definition.generic.end.wire
+#                ^ source.wire
+#                 ^ source.wire punctuation.section.braces.wire
+>    valid: out bool,
+#^^^^ source.wire
+#    ^^^^^ source.wire variable.other.wire
+#         ^ source.wire punctuation.separator.colon.wire
+#          ^ source.wire
+#           ^^^ source.wire keyword.other.direction.wire
+#              ^ source.wire
+#               ^^^^ source.wire support.type.primitive.wire
+#                   ^ source.wire punctuation.separator.comma.wire
+>    ready: in bool,
+#^^^^ source.wire
+#    ^^^^^ source.wire variable.other.wire
+#         ^ source.wire punctuation.separator.colon.wire
+#          ^ source.wire
+#           ^^ source.wire keyword.other.direction.wire
+#             ^ source.wire
+#              ^^^^ source.wire support.type.primitive.wire
+#                  ^ source.wire punctuation.separator.comma.wire
+>    data: out T,
+#^^^^ source.wire
+#    ^^^^ source.wire variable.other.wire
+#        ^ source.wire punctuation.separator.colon.wire
+#         ^ source.wire
+#          ^^^ source.wire keyword.other.direction.wire
+#             ^ source.wire
+#              ^ source.wire variable.other.constant.wire
+#               ^ source.wire punctuation.separator.comma.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>
+>#[verilog("PLLE2_BASE")]
+#^ source.wire meta.attribute.wire punctuation.definition.attribute.wire
+# ^ source.wire meta.attribute.wire punctuation.definition.attribute.begin.wire
+#  ^^^^^^^ source.wire meta.attribute.wire entity.other.attribute-name.wire
+#         ^ source.wire meta.attribute.wire punctuation.section.parens.wire
+#          ^ source.wire meta.attribute.wire string.quoted.double.wire punctuation.definition.string.begin.wire
+#           ^^^^^^^^^^ source.wire meta.attribute.wire string.quoted.double.wire
+#                     ^ source.wire meta.attribute.wire string.quoted.double.wire punctuation.definition.string.end.wire
+#                      ^ source.wire meta.attribute.wire punctuation.section.parens.wire
+#                       ^ source.wire meta.attribute.wire punctuation.definition.attribute.end.wire
+>extern module Pll(clk_in: in clock) -> (clk_out: out clock, locked: out bool);
+#^^^^^^ source.wire keyword.other.extern.wire
+#      ^ source.wire
+#       ^^^^^^ source.wire keyword.declaration.module.wire
+#             ^ source.wire
+#              ^^^ source.wire entity.name.type.module.wire
+#                 ^ source.wire punctuation.section.parens.wire
+#                  ^^^^^^ source.wire variable.other.wire
+#                        ^ source.wire punctuation.separator.colon.wire
+#                         ^ source.wire
+#                          ^^ source.wire keyword.other.direction.wire
+#                            ^ source.wire
+#                             ^^^^^ source.wire support.type.primitive.wire
+#                                  ^ source.wire punctuation.section.parens.wire
+#                                   ^ source.wire
+#                                    ^^ source.wire keyword.operator.arrow.wire
+#                                      ^ source.wire
+#                                       ^ source.wire punctuation.section.parens.wire
+#                                        ^^^^^^^ source.wire variable.other.wire
+#                                               ^ source.wire punctuation.separator.colon.wire
+#                                                ^ source.wire
+#                                                 ^^^ source.wire keyword.other.direction.wire
+#                                                    ^ source.wire
+#                                                     ^^^^^ source.wire support.type.primitive.wire
+#                                                          ^ source.wire punctuation.separator.comma.wire
+#                                                           ^ source.wire
+#                                                            ^^^^^^ source.wire variable.other.wire
+#                                                                  ^ source.wire punctuation.separator.colon.wire
+#                                                                   ^ source.wire
+#                                                                    ^^^ source.wire keyword.other.direction.wire
+#                                                                       ^ source.wire
+#                                                                        ^^^^ source.wire support.type.primitive.wire
+#                                                                            ^ source.wire punctuation.section.parens.wire
+#                                                                             ^ source.wire punctuation.terminator.statement.wire
+>
+>module Counter<const W: uint, domain D>(en: in bool @D) -> (count: out u<W> @D) @D {
+#^^^^^^ source.wire keyword.declaration.module.wire
+#      ^ source.wire
+#       ^^^^^^^ source.wire entity.name.type.module.wire
+#              ^ source.wire punctuation.definition.generic.begin.wire
+#               ^^^^^ source.wire keyword.declaration.const.wire
+#                    ^ source.wire
+#                     ^ source.wire variable.other.constant.wire
+#                      ^ source.wire punctuation.separator.colon.wire
+#                       ^ source.wire
+#                        ^^^^ source.wire support.type.primitive.wire
+#                            ^ source.wire punctuation.separator.comma.wire
+#                             ^ source.wire
+#                              ^^^^^^ source.wire keyword.declaration.domain.wire
+#                                    ^ source.wire
+#                                     ^ source.wire entity.name.type.domain.wire
+#                                      ^ source.wire punctuation.definition.generic.end.wire
+#                                       ^ source.wire punctuation.section.parens.wire
+#                                        ^^ source.wire variable.other.wire
+#                                          ^ source.wire punctuation.separator.colon.wire
+#                                           ^ source.wire
+#                                            ^^ source.wire keyword.other.direction.wire
+#                                              ^ source.wire
+#                                               ^^^^ source.wire support.type.primitive.wire
+#                                                   ^ source.wire
+#                                                    ^ source.wire keyword.operator.domain.wire
+#                                                     ^ source.wire entity.name.type.domain.wire
+#                                                      ^ source.wire punctuation.section.parens.wire
+#                                                       ^ source.wire
+#                                                        ^^ source.wire keyword.operator.arrow.wire
+#                                                          ^ source.wire
+#                                                           ^ source.wire punctuation.section.parens.wire
+#                                                            ^^^^^ source.wire variable.other.wire
+#                                                                 ^ source.wire punctuation.separator.colon.wire
+#                                                                  ^ source.wire
+#                                                                   ^^^ source.wire keyword.other.direction.wire
+#                                                                      ^ source.wire
+#                                                                       ^ source.wire support.type.primitive.wire
+#                                                                        ^ source.wire punctuation.definition.generic.begin.wire
+#                                                                         ^ source.wire variable.other.constant.wire
+#                                                                          ^ source.wire punctuation.definition.generic.end.wire
+#                                                                           ^ source.wire
+#                                                                            ^ source.wire keyword.operator.domain.wire
+#                                                                             ^ source.wire entity.name.type.domain.wire
+#                                                                              ^ source.wire punctuation.section.parens.wire
+#                                                                               ^ source.wire
+#                                                                                ^ source.wire keyword.operator.domain.wire
+#                                                                                 ^ source.wire entity.name.type.domain.wire
+#                                                                                  ^ source.wire
+#                                                                                   ^ source.wire punctuation.section.braces.wire
+>    reg c: u<W> = 0;
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.reg.wire
+#       ^ source.wire
+#        ^ source.wire variable.other.wire
+#         ^ source.wire punctuation.separator.colon.wire
+#          ^ source.wire
+#           ^ source.wire support.type.primitive.wire
+#            ^ source.wire punctuation.definition.generic.begin.wire
+#             ^ source.wire variable.other.constant.wire
+#              ^ source.wire punctuation.definition.generic.end.wire
+#               ^ source.wire
+#                ^ source.wire keyword.operator.assignment.wire
+#                 ^ source.wire
+#                  ^ source.wire constant.numeric.integer.decimal.wire
+#                   ^ source.wire punctuation.terminator.statement.wire
+>    c.next = if en { c +% 1 } else { c };
+#^^^^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire punctuation.accessor.wire
+#      ^^^^ source.wire variable.other.member.wire
+#          ^ source.wire
+#           ^ source.wire keyword.operator.assignment.wire
+#            ^ source.wire
+#             ^^ source.wire keyword.control.if.wire
+#               ^ source.wire
+#                ^^ source.wire variable.other.wire
+#                  ^ source.wire
+#                   ^ source.wire punctuation.section.braces.wire
+#                    ^ source.wire
+#                     ^ source.wire variable.other.wire
+#                      ^ source.wire
+#                       ^^ source.wire keyword.operator.arithmetic.wire
+#                         ^ source.wire
+#                          ^ source.wire constant.numeric.integer.decimal.wire
+#                           ^ source.wire
+#                            ^ source.wire punctuation.section.braces.wire
+#                             ^ source.wire
+#                              ^^^^ source.wire keyword.control.else.wire
+#                                  ^ source.wire
+#                                   ^ source.wire punctuation.section.braces.wire
+#                                    ^ source.wire
+#                                     ^ source.wire variable.other.wire
+#                                      ^ source.wire
+#                                       ^ source.wire punctuation.section.braces.wire
+#                                        ^ source.wire punctuation.terminator.statement.wire
+>    count = c;
+#^^^^ source.wire
+#    ^^^^^ source.wire variable.other.wire
+#         ^ source.wire
+#          ^ source.wire keyword.operator.assignment.wire
+#           ^ source.wire
+#            ^ source.wire variable.other.wire
+#             ^ source.wire punctuation.terminator.statement.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>
+>pipeline mul_add(a: u<16>, b: u<16>) -> u<32> latency 1 @Sys {
+#^^^^^^^^ source.wire keyword.declaration.pipeline.wire
+#        ^ source.wire
+#         ^^^^^^^ source.wire entity.name.function.wire
+#                ^ source.wire punctuation.section.parens.wire
+#                 ^ source.wire variable.other.wire
+#                  ^ source.wire punctuation.separator.colon.wire
+#                   ^ source.wire
+#                    ^ source.wire support.type.primitive.wire
+#                     ^ source.wire punctuation.definition.generic.begin.wire
+#                      ^^ source.wire constant.numeric.integer.decimal.wire
+#                        ^ source.wire punctuation.definition.generic.end.wire
+#                         ^ source.wire punctuation.separator.comma.wire
+#                          ^ source.wire
+#                           ^ source.wire variable.other.wire
+#                            ^ source.wire punctuation.separator.colon.wire
+#                             ^ source.wire
+#                              ^ source.wire support.type.primitive.wire
+#                               ^ source.wire punctuation.definition.generic.begin.wire
+#                                ^^ source.wire constant.numeric.integer.decimal.wire
+#                                  ^ source.wire punctuation.definition.generic.end.wire
+#                                   ^ source.wire punctuation.section.parens.wire
+#                                    ^ source.wire
+#                                     ^^ source.wire keyword.operator.arrow.wire
+#                                       ^ source.wire
+#                                        ^ source.wire support.type.primitive.wire
+#                                         ^ source.wire punctuation.definition.generic.begin.wire
+#                                          ^^ source.wire constant.numeric.integer.decimal.wire
+#                                            ^ source.wire punctuation.definition.generic.end.wire
+#                                             ^ source.wire
+#                                              ^^^^^^^ source.wire keyword.other.latency.wire
+#                                                     ^ source.wire
+#                                                      ^ source.wire constant.numeric.integer.decimal.wire
+#                                                       ^ source.wire
+#                                                        ^ source.wire keyword.operator.domain.wire
+#                                                         ^^^ source.wire entity.name.type.domain.wire
+#                                                            ^ source.wire
+#                                                             ^ source.wire punctuation.section.braces.wire
+>    let p = a * b;
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.let.wire
+#       ^ source.wire
+#        ^ source.wire variable.other.wire
+#         ^ source.wire
+#          ^ source.wire keyword.operator.assignment.wire
+#           ^ source.wire
+#            ^ source.wire variable.other.wire
+#             ^ source.wire
+#              ^ source.wire keyword.operator.arithmetic.wire
+#               ^ source.wire
+#                ^ source.wire variable.other.wire
+#                 ^ source.wire punctuation.terminator.statement.wire
+>    stage;
+#^^^^ source.wire
+#    ^^^^^ source.wire keyword.declaration.stage.wire
+#         ^ source.wire punctuation.terminator.statement.wire
+>    p
+#^^^^ source.wire
+#    ^ source.wire variable.other.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>
+>fn clog2(n: uint) -> uint {
+#^^ source.wire keyword.declaration.fn.wire
+#  ^ source.wire
+#   ^^^^^ source.wire entity.name.function.wire
+#        ^ source.wire punctuation.section.parens.wire
+#         ^ source.wire variable.other.wire
+#          ^ source.wire punctuation.separator.colon.wire
+#           ^ source.wire
+#            ^^^^ source.wire support.type.primitive.wire
+#                ^ source.wire punctuation.section.parens.wire
+#                 ^ source.wire
+#                  ^^ source.wire keyword.operator.arrow.wire
+#                    ^ source.wire
+#                     ^^^^ source.wire support.type.primitive.wire
+#                         ^ source.wire
+#                          ^ source.wire punctuation.section.braces.wire
+>    if n <= 1 {
+#^^^^ source.wire
+#    ^^ source.wire keyword.control.if.wire
+#      ^ source.wire
+#       ^ source.wire variable.other.wire
+#        ^ source.wire
+#         ^^ source.wire keyword.operator.comparison.wire
+#           ^ source.wire
+#            ^ source.wire constant.numeric.integer.decimal.wire
+#             ^ source.wire
+#              ^ source.wire punctuation.section.braces.wire
+>        return 0;
+#^^^^^^^^ source.wire
+#        ^^^^^^ source.wire keyword.control.return.wire
+#              ^ source.wire
+#               ^ source.wire constant.numeric.integer.decimal.wire
+#                ^ source.wire punctuation.terminator.statement.wire
+>    }
+#^^^^ source.wire
+#    ^ source.wire punctuation.section.braces.wire
+>    1 + clog2((n + 1) / 2)
+#^^^^ source.wire
+#    ^ source.wire constant.numeric.integer.decimal.wire
+#     ^ source.wire
+#      ^ source.wire keyword.operator.arithmetic.wire
+#       ^ source.wire
+#        ^^^^^ source.wire entity.name.function.wire
+#             ^ source.wire punctuation.section.parens.wire
+#              ^ source.wire punctuation.section.parens.wire
+#               ^ source.wire variable.other.wire
+#                ^ source.wire
+#                 ^ source.wire keyword.operator.arithmetic.wire
+#                  ^ source.wire
+#                   ^ source.wire constant.numeric.integer.decimal.wire
+#                    ^ source.wire punctuation.section.parens.wire
+#                     ^ source.wire
+#                      ^ source.wire keyword.operator.arithmetic.wire
+#                       ^ source.wire
+#                        ^ source.wire constant.numeric.integer.decimal.wire
+#                         ^ source.wire punctuation.section.parens.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>

@@ -1,0 +1,5 @@
+let a = match x { s if s < 3 => 1, _ => 0 };
+let b = if N<=8 { 1 } else { 0 };
+let c: Stream<u<8>> = y;
+let d = "unterminated
+let e: s<8> = 0;

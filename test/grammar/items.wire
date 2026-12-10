@@ -1,0 +1,54 @@
+use std::stream::{Stream, Valid};
+use std::math::clog2 as log2;
+
+/// A system domain.
+pub domain Sys {
+    clock: clk,
+    reset: rst sync high,
+}
+
+domain Free {
+    clock: fclk,
+    reset: none,
+}
+
+const WIDTH: uint = 32;
+type Word = u<WIDTH>;
+
+struct Pair<T> {
+    #[packed] first: T,
+    second: T,
+}
+
+enum Op: u<2> {
+    Add,
+    Sub = 3,
+}
+
+interface Bus<T> {
+    valid: out bool,
+    ready: in bool,
+    data: out T,
+}
+
+#[verilog("PLLE2_BASE")]
+extern module Pll(clk_in: in clock) -> (clk_out: out clock, locked: out bool);
+
+module Counter<const W: uint, domain D>(en: in bool @D) -> (count: out u<W> @D) @D {
+    reg c: u<W> = 0;
+    c.next = if en { c +% 1 } else { c };
+    count = c;
+}
+
+pipeline mul_add(a: u<16>, b: u<16>) -> u<32> latency 1 @Sys {
+    let p = a * b;
+    stage;
+    p
+}
+
+fn clog2(n: uint) -> uint {
+    if n <= 1 {
+        return 0;
+    }
+    1 + clog2((n + 1) / 2)
+}

@@ -1,0 +1,54 @@
+>// A line comment.
+#^^ source.wire comment.line.double-slash.wire punctuation.definition.comment.wire
+#  ^^^^^^^^^^^^^^^^ source.wire comment.line.double-slash.wire
+>/// A doc comment.
+#^^^ source.wire comment.line.documentation.wire punctuation.definition.comment.wire
+#   ^^^^^^^^^^^^^^^ source.wire comment.line.documentation.wire
+>//// Not a doc comment.
+#^^ source.wire comment.line.double-slash.wire punctuation.definition.comment.wire
+#  ^^^^^^^^^^^^^^^^^^^^^ source.wire comment.line.double-slash.wire
+>/* A block /* nested */ comment
+#^^ source.wire comment.block.wire punctuation.definition.comment.begin.wire
+#  ^^^^^^^^^ source.wire comment.block.wire
+#           ^^ source.wire comment.block.wire comment.block.wire punctuation.definition.comment.begin.wire
+#             ^^^^^^^^ source.wire comment.block.wire comment.block.wire
+#                     ^^ source.wire comment.block.wire comment.block.wire punctuation.definition.comment.end.wire
+#                       ^^^^^^^^^ source.wire comment.block.wire
+>   over lines */
+#^^^^^^^^^^^^^^ source.wire comment.block.wire
+#              ^^ source.wire comment.block.wire punctuation.definition.comment.end.wire
+>let x = 1; /* trailing */ let y = 2; // and $ is fine here
+#^^^ source.wire keyword.declaration.let.wire
+#   ^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire
+#      ^ source.wire keyword.operator.assignment.wire
+#       ^ source.wire
+#        ^ source.wire constant.numeric.integer.decimal.wire
+#         ^ source.wire punctuation.terminator.statement.wire
+#          ^ source.wire
+#           ^^ source.wire comment.block.wire punctuation.definition.comment.begin.wire
+#             ^^^^^^^^^^ source.wire comment.block.wire
+#                       ^^ source.wire comment.block.wire punctuation.definition.comment.end.wire
+#                         ^ source.wire
+#                          ^^^ source.wire keyword.declaration.let.wire
+#                             ^ source.wire
+#                              ^ source.wire variable.other.wire
+#                               ^ source.wire
+#                                ^ source.wire keyword.operator.assignment.wire
+#                                 ^ source.wire
+#                                  ^ source.wire constant.numeric.integer.decimal.wire
+#                                   ^ source.wire punctuation.terminator.statement.wire
+#                                    ^ source.wire
+#                                     ^^ source.wire comment.line.double-slash.wire punctuation.definition.comment.wire
+#                                       ^^^^^^^^^^^^^^^^^^^ source.wire comment.line.double-slash.wire
+>let z = $;
+#^^^ source.wire keyword.declaration.let.wire
+#   ^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire
+#      ^ source.wire keyword.operator.assignment.wire
+#       ^ source.wire
+#        ^ source.wire invalid.illegal.character.wire
+#         ^ source.wire punctuation.terminator.statement.wire
+>

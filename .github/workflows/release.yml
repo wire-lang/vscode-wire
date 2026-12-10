@@ -1,0 +1,65 @@
+name: Release
+
+# A pushed tag `vX.Y.Z` packages the extension, publishes it on the Visual
+# Studio Marketplace and on Open VSX, and attaches the `.vsix` to a GitHub
+# release of the tag. Each step skips what is already published, so a run
+# that failed part way can be run again.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME, but package.json has version $version"
+            exit 1
+          fi
+          echo "VSIX=wire-$version.vsix" >> "$GITHUB_ENV"
+
+      - run: npm test
+
+      - run: npx vsce package --out "$VSIX"
+
+      - name: Publish on the Visual Studio Marketplace
+        run: npx vsce publish --skip-duplicate --packagePath "$VSIX"
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+
+      - name: Publish on Open VSX
+        run: npx ovsx publish --skip-duplicate "$VSIX"
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+
+      # The notes are the version's section of CHANGELOG.md.
+      - name: Create the GitHub release
+        run: |
+          awk -v heading="## ${GITHUB_REF_NAME#v}" '
+            $0 == heading { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$VSIX" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$VSIX" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

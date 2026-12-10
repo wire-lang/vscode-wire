@@ -1,0 +1,713 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Wire",
+  "scopeName": "source.wire",
+  "fileTypes": [
+    "wire"
+  ],
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#attribute"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#declarations"
+        },
+        {
+          "include": "#contextual"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#generics"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#domain"
+        },
+        {
+          "include": "#calls"
+        },
+        {
+          "include": "#members"
+        },
+        {
+          "include": "#paths"
+        },
+        {
+          "include": "#names"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "include": "#invalid"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.wire",
+          "match": "(///)(?!/).*$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.wire"
+            }
+          }
+        },
+        {
+          "name": "comment.line.double-slash.wire",
+          "match": "(//).*$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.wire"
+            }
+          }
+        },
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.wire",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.wire"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.wire"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "attribute": {
+      "name": "meta.attribute.wire",
+      "begin": "(#)\\s*(\\[)\\s*([A-Za-z_][A-Za-z0-9_]*)?",
+      "end": "\\]",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.attribute.wire"
+        },
+        "2": {
+          "name": "punctuation.definition.attribute.begin.wire"
+        },
+        "3": {
+          "name": "entity.other.attribute-name.wire"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.attribute.end.wire"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#attribute-brackets"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "attribute-brackets": {
+      "begin": "\\[",
+      "end": "\\]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.begin.wire"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.end.wire"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#attribute-brackets"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.wire",
+      "begin": "\"",
+      "end": "\"|$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.wire"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.wire"
+        }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.wire",
+          "match": "\\\\(?:[nrt0\\\\\"']|x[0-7][0-9A-Fa-f]|u\\{[0-9A-Fa-f]{1,6}\\})"
+        },
+        {
+          "name": "invalid.illegal.escape.wire",
+          "match": "\\\\."
+        }
+      ],
+      "comment": "A string ends at its closing quote, or at the end of the line as the lexer's does."
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.pattern.wire",
+          "match": "\\b(?:0[bB][01_]*\\?[01_?]*|0[oO][0-7_]*\\?[0-7_?]*|0[xX][0-9A-Fa-f_]*\\?[0-9A-Fa-f_?]*)"
+        },
+        {
+          "name": "constant.numeric.integer.hexadecimal.wire",
+          "match": "\\b0[xX][0-9A-Fa-f_]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.octal.wire",
+          "match": "\\b0[oO][0-7_]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.binary.wire",
+          "match": "\\b0[bB][01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.decimal.wire",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "begin": "\\b(extern)\\s+(module)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(<)(?![=<>])",
+          "end": ">",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.extern.wire"
+            },
+            "2": {
+              "name": "keyword.declaration.module.wire"
+            },
+            "3": {
+              "name": "entity.name.type.module.wire"
+            },
+            "4": {
+              "name": "punctuation.definition.generic.begin.wire"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.generic.end.wire"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "match": "\\b(extern)\\s+(module)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.extern.wire"
+            },
+            "2": {
+              "name": "keyword.declaration.module.wire"
+            },
+            "3": {
+              "name": "entity.name.type.module.wire"
+            }
+          }
+        },
+        {
+          "begin": "\\b(module|interface|struct|enum|type)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(<)(?![=<>])",
+          "end": ">",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.declaration.$1.wire"
+            },
+            "2": {
+              "name": "entity.name.type.$1.wire"
+            },
+            "3": {
+              "name": "punctuation.definition.generic.begin.wire"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.generic.end.wire"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "match": "\\b(module|interface|struct|enum|type)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.$1.wire"
+            },
+            "2": {
+              "name": "entity.name.type.$1.wire"
+            }
+          }
+        },
+        {
+          "begin": "\\b(domain)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(<)(?![=<>])",
+          "end": ">",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.declaration.domain.wire"
+            },
+            "2": {
+              "name": "entity.name.type.domain.wire"
+            },
+            "3": {
+              "name": "punctuation.definition.generic.begin.wire"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.generic.end.wire"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "match": "\\b(domain)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.domain.wire"
+            },
+            "2": {
+              "name": "entity.name.type.domain.wire"
+            }
+          }
+        },
+        {
+          "begin": "\\b(fn|pipeline)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(<)(?![=<>])",
+          "end": ">",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.declaration.$1.wire"
+            },
+            "2": {
+              "name": "entity.name.function.wire"
+            },
+            "3": {
+              "name": "punctuation.definition.generic.begin.wire"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.generic.end.wire"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "match": "\\b(fn|pipeline)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.$1.wire"
+            },
+            "2": {
+              "name": "entity.name.function.wire"
+            }
+          }
+        },
+        {
+          "begin": "\\b(const)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(<)(?![=<>])",
+          "end": ">",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.declaration.const.wire"
+            },
+            "2": {
+              "name": "variable.other.constant.wire"
+            },
+            "3": {
+              "name": "punctuation.definition.generic.begin.wire"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.generic.end.wire"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "match": "\\b(const)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.const.wire"
+            },
+            "2": {
+              "name": "variable.other.constant.wire"
+            }
+          }
+        }
+      ]
+    },
+    "contextual": {
+      "patterns": [
+        {
+          "comment": "A reset setting: `reset: none`, or `reset: rst sync high`.",
+          "match": "\\b(reset)\\s*(:)\\s*(?:(none)\\b|([A-Za-z_][A-Za-z0-9_]*)\\s+(sync|async)\\s+(high|low)\\b)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.reset.wire"
+            },
+            "2": {
+              "name": "punctuation.separator.colon.wire"
+            },
+            "3": {
+              "name": "keyword.other.none.wire"
+            },
+            "5": {
+              "name": "keyword.other.reset-kind.wire"
+            },
+            "6": {
+              "name": "keyword.other.reset-polarity.wire"
+            },
+            "4": {
+              "name": "variable.other.wire"
+            }
+          }
+        },
+        {
+          "comment": "A domain's clock: `clock: clk`.",
+          "match": "\\b(clock)\\s*(?=:(?!:))",
+          "captures": {
+            "1": {
+              "name": "keyword.other.clock.wire"
+            }
+          }
+        },
+        {
+          "comment": "`for x in xs`, `for (a, b) in xs`.",
+          "match": "\\b(for)\\s+((?:[A-Za-z_][A-Za-z0-9_]*|\\([^()]*\\)))\\s+(in)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.for.wire"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#code"
+                }
+              ]
+            },
+            "3": {
+              "name": "keyword.control.in.wire"
+            }
+          }
+        },
+        {
+          "comment": "A port direction, followed by a token that starts a type.",
+          "match": "\\b(in|out|inout)\\b(?=\\s*(?:[A-Za-z_(\\[]))",
+          "name": "keyword.other.direction.wire"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.$1.wire",
+          "match": "\\b(if|else|match|for|return)\\b"
+        },
+        {
+          "name": "keyword.other.$1.wire",
+          "match": "\\b(assert|assume|cover)\\b"
+        },
+        {
+          "name": "keyword.declaration.$1.wire",
+          "match": "\\b(module|interface|struct|enum|type|domain|fn|pipeline|const|let|reg|mem|comb|stage)\\b"
+        },
+        {
+          "name": "keyword.other.$1.wire",
+          "match": "\\b(use|pub|extern|latency|flip)\\b"
+        },
+        {
+          "name": "keyword.operator.as.wire",
+          "match": "\\bas\\b"
+        },
+        {
+          "name": "constant.language.boolean.wire",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.dontcare.wire",
+          "match": "\\bdontcare\\b"
+        },
+        {
+          "name": "variable.language.wildcard.wire",
+          "match": "\\b_\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.wire",
+          "match": "\\b(?:[us][0-9]+|[us](?=<(?![=<>]))|Index(?=<(?![=<>]))|bool|uint|int|str|clock|reset)\\b"
+        }
+      ]
+    },
+    "domain": {
+      "match": "(@)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.domain.wire"
+        },
+        "2": {
+          "name": "entity.name.type.domain.wire"
+        }
+      }
+    },
+    "calls": {
+      "patterns": [
+        {
+          "comment": "A method: `x.read(i)`, `x.trunc::<8>()`.",
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?:\\(|::\\s*<))",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.wire"
+            },
+            "2": {
+              "name": "entity.name.function.method.wire"
+            }
+          }
+        },
+        {
+          "comment": "An instance: `Counter(...)`, `Fifo::<T>(...)`.",
+          "match": "\\b([A-Z][A-Za-z0-9_]*)(?=\\s*(?:\\(|::\\s*<))",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.wire"
+            }
+          }
+        },
+        {
+          "comment": "A function call: `clog2(n)`.",
+          "match": "\\b([a-z_][A-Za-z0-9_]*)(?=\\s*(?:\\(|::\\s*<))",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.wire"
+            }
+          }
+        }
+      ]
+    },
+    "members": {
+      "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.wire"
+        },
+        "2": {
+          "name": "variable.other.member.wire"
+        }
+      }
+    },
+    "paths": {
+      "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(?=::)",
+      "captures": {
+        "1": {
+          "name": "entity.name.namespace.wire"
+        }
+      }
+    },
+    "names": {
+      "patterns": [
+        {
+          "name": "variable.other.constant.wire",
+          "match": "\\b_*[A-Z][A-Z0-9_]*\\b"
+        },
+        {
+          "name": "entity.name.type.wire",
+          "match": "\\b_*[A-Z][A-Za-z0-9_]*\\b"
+        },
+        {
+          "name": "variable.other.wire",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.connect.wire",
+          "match": "<>"
+        },
+        {
+          "name": "keyword.operator.arrow.wire",
+          "match": "=>|->"
+        },
+        {
+          "name": "keyword.operator.range.wire",
+          "match": "\\.\\.=?"
+        },
+        {
+          "name": "keyword.operator.comparison.wire",
+          "match": "==|!=|<=|>="
+        },
+        {
+          "name": "keyword.operator.logical.wire",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.bitwise.shift.wire",
+          "match": "<<|>>"
+        },
+        {
+          "name": "keyword.operator.concatenation.wire",
+          "match": "\\+\\+"
+        },
+        {
+          "name": "keyword.operator.arithmetic.wire",
+          "match": "[+\\-*]%|[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.bitwise.wire",
+          "match": "[&|^]"
+        },
+        {
+          "name": "keyword.operator.comparison.wire",
+          "match": "[<>]"
+        },
+        {
+          "name": "keyword.operator.assignment.wire",
+          "match": "="
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.namespace.wire",
+          "match": "::"
+        },
+        {
+          "name": "punctuation.separator.colon.wire",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.terminator.statement.wire",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.wire",
+          "match": ","
+        },
+        {
+          "name": "punctuation.accessor.wire",
+          "match": "\\."
+        },
+        {
+          "name": "punctuation.section.braces.wire",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.section.brackets.wire",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.section.parens.wire",
+          "match": "[()]"
+        }
+      ]
+    },
+    "invalid": {
+      "comment": "A character that starts no token.",
+      "name": "invalid.illegal.character.wire",
+      "match": "[^\\t\\n\\r\\x0B\\x0C A-Za-z0-9_\"/+\\-*%&|^!<>=.@#(){}\\[\\]:;,]"
+    },
+    "generics": {
+      "comment": "Generic arguments: `u<8>`, `Index<N>`, `Stream<T>` and `::<`, with no space before `<`. They end at `>` or the end of the line, so a comparison such as `s<3` stays on its line.",
+      "begin": "(?:\\b([us]|Index)|\\b([A-Z][A-Za-z0-9_]*)|(::)\\s*)(<)(?![=<>])",
+      "end": ">|$",
+      "beginCaptures": {
+        "1": {
+          "name": "support.type.primitive.wire"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#names"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.namespace.wire"
+        },
+        "4": {
+          "name": "punctuation.definition.generic.begin.wire"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.generic.end.wire"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#code"
+        }
+      ]
+    }
+  }
+}

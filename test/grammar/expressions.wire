@@ -1,0 +1,26 @@
+module Top(raw: in u<32>, x: in s<8>, input: in flip Stream<u<8>>) -> (y: out u<8>) {
+    let wide = raw[7:0] ++ 0b0000 ++ 0x0 ++ 0o7;
+    let (lo, hi) = (wide[3:0], wide[11:4]);
+    let fifo = Fifo::<u<8>, 16>();
+    fifo.input <> input;
+    for i in 0..4 {
+        assert lo[i] == hi[i], "lanes differ\n\x41\u{1F600}";
+    }
+    let k = match x {
+        -128..=-1 => 0,
+        0 => 1,
+        _ => 2,
+    };
+    let bad = "\q";
+    y = raw.trunc::<8>() | dontcare & !(true && false) as u<8>;
+    let m = match raw[6:0] {
+        0b0010?11 => 1_000,
+        _ => 0xff_ff,
+    };
+    assume m != 0;
+    cover k >= 1;
+    let w: Index<8> = 0;
+    comb {
+        y = 0;
+    }
+}

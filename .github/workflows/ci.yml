@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Catches the compiler's keywords and syntax moving ahead of the grammar.
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      # Type checks, unit tests and the grammar's scope snapshots.
+      - run: npm test
+
+      - name: Package the extension
+        run: npx vsce package --out wire.vsix
+
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported release and the latest.
+        vscode: [1.91.0, stable]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install wire
+        run: |
+          curl -fsSL https://github.com/wire-lang/wire/releases/latest/download/install.sh \
+            | WIRE_INSTALL_DIR="$RUNNER_TEMP/bin" sh
+          echo "WIRE_TEST_BINARY=$RUNNER_TEMP/bin/wire" >> "$GITHUB_ENV"
+
+      - name: Run the extension in VS Code
+        run: xvfb-run -a npm run test:integration
+        env:
+          VSCODE_TEST_VERSION: ${{ matrix.vscode }}
+
+  # The grammar scopes every reserved keyword of the compiler's lexer as it
+  # promises, and nothing in the compiler's golden corpus, standard library
+  # and examples as `invalid`.
+  compiler-corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: vscode-wire
+
+      - uses: actions/checkout@v7
+        with:
+          repository: wire-lang/wire
+          path: wire
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: vscode-wire/package-lock.json
+
+      - run: npm ci
+        working-directory: vscode-wire
+
+      - run: npm run check:grammar -- ../wire
+        working-directory: vscode-wire

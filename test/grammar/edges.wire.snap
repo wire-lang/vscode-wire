@@ -1,0 +1,106 @@
+>let a = match x { s if s < 3 => 1, _ => 0 };
+#^^^ source.wire keyword.declaration.let.wire
+#   ^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire
+#      ^ source.wire keyword.operator.assignment.wire
+#       ^ source.wire
+#        ^^^^^ source.wire keyword.control.match.wire
+#             ^ source.wire
+#              ^ source.wire variable.other.wire
+#               ^ source.wire
+#                ^ source.wire punctuation.section.braces.wire
+#                 ^ source.wire
+#                  ^ source.wire variable.other.wire
+#                   ^ source.wire
+#                    ^^ source.wire keyword.control.if.wire
+#                      ^ source.wire
+#                       ^ source.wire variable.other.wire
+#                        ^ source.wire
+#                         ^ source.wire keyword.operator.comparison.wire
+#                          ^ source.wire
+#                           ^ source.wire constant.numeric.integer.decimal.wire
+#                            ^ source.wire
+#                             ^^ source.wire keyword.operator.arrow.wire
+#                               ^ source.wire
+#                                ^ source.wire constant.numeric.integer.decimal.wire
+#                                 ^ source.wire punctuation.separator.comma.wire
+#                                  ^ source.wire
+#                                   ^ source.wire variable.language.wildcard.wire
+#                                    ^ source.wire
+#                                     ^^ source.wire keyword.operator.arrow.wire
+#                                       ^ source.wire
+#                                        ^ source.wire constant.numeric.integer.decimal.wire
+#                                         ^ source.wire
+#                                          ^ source.wire punctuation.section.braces.wire
+#                                           ^ source.wire punctuation.terminator.statement.wire
+>let b = if N<=8 { 1 } else { 0 };
+#^^^ source.wire keyword.declaration.let.wire
+#   ^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire
+#      ^ source.wire keyword.operator.assignment.wire
+#       ^ source.wire
+#        ^^ source.wire keyword.control.if.wire
+#          ^ source.wire
+#           ^ source.wire variable.other.constant.wire
+#            ^^ source.wire keyword.operator.comparison.wire
+#              ^ source.wire constant.numeric.integer.decimal.wire
+#               ^ source.wire
+#                ^ source.wire punctuation.section.braces.wire
+#                 ^ source.wire
+#                  ^ source.wire constant.numeric.integer.decimal.wire
+#                   ^ source.wire
+#                    ^ source.wire punctuation.section.braces.wire
+#                     ^ source.wire
+#                      ^^^^ source.wire keyword.control.else.wire
+#                          ^ source.wire
+#                           ^ source.wire punctuation.section.braces.wire
+#                            ^ source.wire
+#                             ^ source.wire constant.numeric.integer.decimal.wire
+#                              ^ source.wire
+#                               ^ source.wire punctuation.section.braces.wire
+#                                ^ source.wire punctuation.terminator.statement.wire
+>let c: Stream<u<8>> = y;
+#^^^ source.wire keyword.declaration.let.wire
+#   ^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire punctuation.separator.colon.wire
+#      ^ source.wire
+#       ^^^^^^ source.wire entity.name.type.wire
+#             ^ source.wire punctuation.definition.generic.begin.wire
+#              ^ source.wire support.type.primitive.wire
+#               ^ source.wire punctuation.definition.generic.begin.wire
+#                ^ source.wire constant.numeric.integer.decimal.wire
+#                 ^ source.wire punctuation.definition.generic.end.wire
+#                  ^ source.wire punctuation.definition.generic.end.wire
+#                   ^ source.wire
+#                    ^ source.wire keyword.operator.assignment.wire
+#                     ^ source.wire
+#                      ^ source.wire variable.other.wire
+#                       ^ source.wire punctuation.terminator.statement.wire
+>let d = "unterminated
+#^^^ source.wire keyword.declaration.let.wire
+#   ^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire
+#      ^ source.wire keyword.operator.assignment.wire
+#       ^ source.wire
+#        ^ source.wire string.quoted.double.wire punctuation.definition.string.begin.wire
+#         ^^^^^^^^^^^^ source.wire string.quoted.double.wire
+>let e: s<8> = 0;
+#^^^ source.wire keyword.declaration.let.wire
+#   ^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire punctuation.separator.colon.wire
+#      ^ source.wire
+#       ^ source.wire support.type.primitive.wire
+#        ^ source.wire punctuation.definition.generic.begin.wire
+#         ^ source.wire constant.numeric.integer.decimal.wire
+#          ^ source.wire punctuation.definition.generic.end.wire
+#           ^ source.wire
+#            ^ source.wire keyword.operator.assignment.wire
+#             ^ source.wire
+#              ^ source.wire constant.numeric.integer.decimal.wire
+#               ^ source.wire punctuation.terminator.statement.wire
+>

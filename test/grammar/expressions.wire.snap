@@ -1,0 +1,375 @@
+>module Top(raw: in u<32>, x: in s<8>, input: in flip Stream<u<8>>) -> (y: out u<8>) {
+#^^^^^^ source.wire keyword.declaration.module.wire
+#      ^ source.wire
+#       ^^^ source.wire entity.name.type.module.wire
+#          ^ source.wire punctuation.section.parens.wire
+#           ^^^ source.wire variable.other.wire
+#              ^ source.wire punctuation.separator.colon.wire
+#               ^ source.wire
+#                ^^ source.wire keyword.other.direction.wire
+#                  ^ source.wire
+#                   ^ source.wire support.type.primitive.wire
+#                    ^ source.wire punctuation.definition.generic.begin.wire
+#                     ^^ source.wire constant.numeric.integer.decimal.wire
+#                       ^ source.wire punctuation.definition.generic.end.wire
+#                        ^ source.wire punctuation.separator.comma.wire
+#                         ^ source.wire
+#                          ^ source.wire variable.other.wire
+#                           ^ source.wire punctuation.separator.colon.wire
+#                            ^ source.wire
+#                             ^^ source.wire keyword.other.direction.wire
+#                               ^ source.wire
+#                                ^ source.wire support.type.primitive.wire
+#                                 ^ source.wire punctuation.definition.generic.begin.wire
+#                                  ^ source.wire constant.numeric.integer.decimal.wire
+#                                   ^ source.wire punctuation.definition.generic.end.wire
+#                                    ^ source.wire punctuation.separator.comma.wire
+#                                     ^ source.wire
+#                                      ^^^^^ source.wire variable.other.wire
+#                                           ^ source.wire punctuation.separator.colon.wire
+#                                            ^ source.wire
+#                                             ^^ source.wire keyword.other.direction.wire
+#                                               ^ source.wire
+#                                                ^^^^ source.wire keyword.other.flip.wire
+#                                                    ^ source.wire
+#                                                     ^^^^^^ source.wire entity.name.type.wire
+#                                                           ^ source.wire punctuation.definition.generic.begin.wire
+#                                                            ^ source.wire support.type.primitive.wire
+#                                                             ^ source.wire punctuation.definition.generic.begin.wire
+#                                                              ^ source.wire constant.numeric.integer.decimal.wire
+#                                                               ^ source.wire punctuation.definition.generic.end.wire
+#                                                                ^ source.wire punctuation.definition.generic.end.wire
+#                                                                 ^ source.wire punctuation.section.parens.wire
+#                                                                  ^ source.wire
+#                                                                   ^^ source.wire keyword.operator.arrow.wire
+#                                                                     ^ source.wire
+#                                                                      ^ source.wire punctuation.section.parens.wire
+#                                                                       ^ source.wire variable.other.wire
+#                                                                        ^ source.wire punctuation.separator.colon.wire
+#                                                                         ^ source.wire
+#                                                                          ^^^ source.wire keyword.other.direction.wire
+#                                                                             ^ source.wire
+#                                                                              ^ source.wire support.type.primitive.wire
+#                                                                               ^ source.wire punctuation.definition.generic.begin.wire
+#                                                                                ^ source.wire constant.numeric.integer.decimal.wire
+#                                                                                 ^ source.wire punctuation.definition.generic.end.wire
+#                                                                                  ^ source.wire punctuation.section.parens.wire
+#                                                                                   ^ source.wire
+#                                                                                    ^ source.wire punctuation.section.braces.wire
+>    let wide = raw[7:0] ++ 0b0000 ++ 0x0 ++ 0o7;
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.let.wire
+#       ^ source.wire
+#        ^^^^ source.wire variable.other.wire
+#            ^ source.wire
+#             ^ source.wire keyword.operator.assignment.wire
+#              ^ source.wire
+#               ^^^ source.wire variable.other.wire
+#                  ^ source.wire punctuation.section.brackets.wire
+#                   ^ source.wire constant.numeric.integer.decimal.wire
+#                    ^ source.wire punctuation.separator.colon.wire
+#                     ^ source.wire constant.numeric.integer.decimal.wire
+#                      ^ source.wire punctuation.section.brackets.wire
+#                       ^ source.wire
+#                        ^^ source.wire keyword.operator.concatenation.wire
+#                          ^ source.wire
+#                           ^^^^^^ source.wire constant.numeric.integer.binary.wire
+#                                 ^ source.wire
+#                                  ^^ source.wire keyword.operator.concatenation.wire
+#                                    ^ source.wire
+#                                     ^^^ source.wire constant.numeric.integer.hexadecimal.wire
+#                                        ^ source.wire
+#                                         ^^ source.wire keyword.operator.concatenation.wire
+#                                           ^ source.wire
+#                                            ^^^ source.wire constant.numeric.integer.octal.wire
+#                                               ^ source.wire punctuation.terminator.statement.wire
+>    let (lo, hi) = (wide[3:0], wide[11:4]);
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.let.wire
+#       ^ source.wire
+#        ^ source.wire punctuation.section.parens.wire
+#         ^^ source.wire variable.other.wire
+#           ^ source.wire punctuation.separator.comma.wire
+#            ^ source.wire
+#             ^^ source.wire variable.other.wire
+#               ^ source.wire punctuation.section.parens.wire
+#                ^ source.wire
+#                 ^ source.wire keyword.operator.assignment.wire
+#                  ^ source.wire
+#                   ^ source.wire punctuation.section.parens.wire
+#                    ^^^^ source.wire variable.other.wire
+#                        ^ source.wire punctuation.section.brackets.wire
+#                         ^ source.wire constant.numeric.integer.decimal.wire
+#                          ^ source.wire punctuation.separator.colon.wire
+#                           ^ source.wire constant.numeric.integer.decimal.wire
+#                            ^ source.wire punctuation.section.brackets.wire
+#                             ^ source.wire punctuation.separator.comma.wire
+#                              ^ source.wire
+#                               ^^^^ source.wire variable.other.wire
+#                                   ^ source.wire punctuation.section.brackets.wire
+#                                    ^^ source.wire constant.numeric.integer.decimal.wire
+#                                      ^ source.wire punctuation.separator.colon.wire
+#                                       ^ source.wire constant.numeric.integer.decimal.wire
+#                                        ^ source.wire punctuation.section.brackets.wire
+#                                         ^ source.wire punctuation.section.parens.wire
+#                                          ^ source.wire punctuation.terminator.statement.wire
+>    let fifo = Fifo::<u<8>, 16>();
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.let.wire
+#       ^ source.wire
+#        ^^^^ source.wire variable.other.wire
+#            ^ source.wire
+#             ^ source.wire keyword.operator.assignment.wire
+#              ^ source.wire
+#               ^^^^ source.wire entity.name.type.wire
+#                   ^^ source.wire punctuation.separator.namespace.wire
+#                     ^ source.wire punctuation.definition.generic.begin.wire
+#                      ^ source.wire support.type.primitive.wire
+#                       ^ source.wire punctuation.definition.generic.begin.wire
+#                        ^ source.wire constant.numeric.integer.decimal.wire
+#                         ^ source.wire punctuation.definition.generic.end.wire
+#                          ^ source.wire punctuation.separator.comma.wire
+#                           ^ source.wire
+#                            ^^ source.wire constant.numeric.integer.decimal.wire
+#                              ^ source.wire punctuation.definition.generic.end.wire
+#                               ^ source.wire punctuation.section.parens.wire
+#                                ^ source.wire punctuation.section.parens.wire
+#                                 ^ source.wire punctuation.terminator.statement.wire
+>    fifo.input <> input;
+#^^^^ source.wire
+#    ^^^^ source.wire variable.other.wire
+#        ^ source.wire punctuation.accessor.wire
+#         ^^^^^ source.wire variable.other.member.wire
+#              ^ source.wire
+#               ^^ source.wire keyword.operator.connect.wire
+#                 ^ source.wire
+#                  ^^^^^ source.wire variable.other.wire
+#                       ^ source.wire punctuation.terminator.statement.wire
+>    for i in 0..4 {
+#^^^^ source.wire
+#    ^^^ source.wire keyword.control.for.wire
+#       ^ source.wire
+#        ^ source.wire variable.other.wire
+#         ^ source.wire
+#          ^^ source.wire keyword.control.in.wire
+#            ^ source.wire
+#             ^ source.wire constant.numeric.integer.decimal.wire
+#              ^^ source.wire keyword.operator.range.wire
+#                ^ source.wire constant.numeric.integer.decimal.wire
+#                 ^ source.wire
+#                  ^ source.wire punctuation.section.braces.wire
+>        assert lo[i] == hi[i], "lanes differ\n\x41\u{1F600}";
+#^^^^^^^^ source.wire
+#        ^^^^^^ source.wire keyword.other.assert.wire
+#              ^ source.wire
+#               ^^ source.wire variable.other.wire
+#                 ^ source.wire punctuation.section.brackets.wire
+#                  ^ source.wire variable.other.wire
+#                   ^ source.wire punctuation.section.brackets.wire
+#                    ^ source.wire
+#                     ^^ source.wire keyword.operator.comparison.wire
+#                       ^ source.wire
+#                        ^^ source.wire variable.other.wire
+#                          ^ source.wire punctuation.section.brackets.wire
+#                           ^ source.wire variable.other.wire
+#                            ^ source.wire punctuation.section.brackets.wire
+#                             ^ source.wire punctuation.separator.comma.wire
+#                              ^ source.wire
+#                               ^ source.wire string.quoted.double.wire punctuation.definition.string.begin.wire
+#                                ^^^^^^^^^^^^ source.wire string.quoted.double.wire
+#                                            ^^ source.wire string.quoted.double.wire constant.character.escape.wire
+#                                              ^^^^ source.wire string.quoted.double.wire constant.character.escape.wire
+#                                                  ^^^^^^^^^ source.wire string.quoted.double.wire constant.character.escape.wire
+#                                                           ^ source.wire string.quoted.double.wire punctuation.definition.string.end.wire
+#                                                            ^ source.wire punctuation.terminator.statement.wire
+>    }
+#^^^^ source.wire
+#    ^ source.wire punctuation.section.braces.wire
+>    let k = match x {
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.let.wire
+#       ^ source.wire
+#        ^ source.wire variable.other.wire
+#         ^ source.wire
+#          ^ source.wire keyword.operator.assignment.wire
+#           ^ source.wire
+#            ^^^^^ source.wire keyword.control.match.wire
+#                 ^ source.wire
+#                  ^ source.wire variable.other.wire
+#                   ^ source.wire
+#                    ^ source.wire punctuation.section.braces.wire
+>        -128..=-1 => 0,
+#^^^^^^^^ source.wire
+#        ^ source.wire keyword.operator.arithmetic.wire
+#         ^^^ source.wire constant.numeric.integer.decimal.wire
+#            ^^^ source.wire keyword.operator.range.wire
+#               ^ source.wire keyword.operator.arithmetic.wire
+#                ^ source.wire constant.numeric.integer.decimal.wire
+#                 ^ source.wire
+#                  ^^ source.wire keyword.operator.arrow.wire
+#                    ^ source.wire
+#                     ^ source.wire constant.numeric.integer.decimal.wire
+#                      ^ source.wire punctuation.separator.comma.wire
+>        0 => 1,
+#^^^^^^^^ source.wire
+#        ^ source.wire constant.numeric.integer.decimal.wire
+#         ^ source.wire
+#          ^^ source.wire keyword.operator.arrow.wire
+#            ^ source.wire
+#             ^ source.wire constant.numeric.integer.decimal.wire
+#              ^ source.wire punctuation.separator.comma.wire
+>        _ => 2,
+#^^^^^^^^ source.wire
+#        ^ source.wire variable.language.wildcard.wire
+#         ^ source.wire
+#          ^^ source.wire keyword.operator.arrow.wire
+#            ^ source.wire
+#             ^ source.wire constant.numeric.integer.decimal.wire
+#              ^ source.wire punctuation.separator.comma.wire
+>    };
+#^^^^ source.wire
+#    ^ source.wire punctuation.section.braces.wire
+#     ^ source.wire punctuation.terminator.statement.wire
+>    let bad = "\q";
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.let.wire
+#       ^ source.wire
+#        ^^^ source.wire variable.other.wire
+#           ^ source.wire
+#            ^ source.wire keyword.operator.assignment.wire
+#             ^ source.wire
+#              ^ source.wire string.quoted.double.wire punctuation.definition.string.begin.wire
+#               ^^ source.wire string.quoted.double.wire invalid.illegal.escape.wire
+#                 ^ source.wire string.quoted.double.wire punctuation.definition.string.end.wire
+#                  ^ source.wire punctuation.terminator.statement.wire
+>    y = raw.trunc::<8>() | dontcare & !(true && false) as u<8>;
+#^^^^ source.wire
+#    ^ source.wire variable.other.wire
+#     ^ source.wire
+#      ^ source.wire keyword.operator.assignment.wire
+#       ^ source.wire
+#        ^^^ source.wire variable.other.wire
+#           ^ source.wire punctuation.accessor.wire
+#            ^^^^^ source.wire entity.name.function.method.wire
+#                 ^^ source.wire punctuation.separator.namespace.wire
+#                   ^ source.wire punctuation.definition.generic.begin.wire
+#                    ^ source.wire constant.numeric.integer.decimal.wire
+#                     ^ source.wire punctuation.definition.generic.end.wire
+#                      ^ source.wire punctuation.section.parens.wire
+#                       ^ source.wire punctuation.section.parens.wire
+#                        ^ source.wire
+#                         ^ source.wire keyword.operator.bitwise.wire
+#                          ^ source.wire
+#                           ^^^^^^^^ source.wire constant.language.dontcare.wire
+#                                   ^ source.wire
+#                                    ^ source.wire keyword.operator.bitwise.wire
+#                                     ^ source.wire
+#                                      ^ source.wire keyword.operator.logical.wire
+#                                       ^ source.wire punctuation.section.parens.wire
+#                                        ^^^^ source.wire constant.language.boolean.wire
+#                                            ^ source.wire
+#                                             ^^ source.wire keyword.operator.logical.wire
+#                                               ^ source.wire
+#                                                ^^^^^ source.wire constant.language.boolean.wire
+#                                                     ^ source.wire punctuation.section.parens.wire
+#                                                      ^ source.wire
+#                                                       ^^ source.wire keyword.operator.as.wire
+#                                                         ^ source.wire
+#                                                          ^ source.wire support.type.primitive.wire
+#                                                           ^ source.wire punctuation.definition.generic.begin.wire
+#                                                            ^ source.wire constant.numeric.integer.decimal.wire
+#                                                             ^ source.wire punctuation.definition.generic.end.wire
+#                                                              ^ source.wire punctuation.terminator.statement.wire
+>    let m = match raw[6:0] {
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.let.wire
+#       ^ source.wire
+#        ^ source.wire variable.other.wire
+#         ^ source.wire
+#          ^ source.wire keyword.operator.assignment.wire
+#           ^ source.wire
+#            ^^^^^ source.wire keyword.control.match.wire
+#                 ^ source.wire
+#                  ^^^ source.wire variable.other.wire
+#                     ^ source.wire punctuation.section.brackets.wire
+#                      ^ source.wire constant.numeric.integer.decimal.wire
+#                       ^ source.wire punctuation.separator.colon.wire
+#                        ^ source.wire constant.numeric.integer.decimal.wire
+#                         ^ source.wire punctuation.section.brackets.wire
+#                          ^ source.wire
+#                           ^ source.wire punctuation.section.braces.wire
+>        0b0010?11 => 1_000,
+#^^^^^^^^ source.wire
+#        ^^^^^^^^^ source.wire constant.numeric.pattern.wire
+#                 ^ source.wire
+#                  ^^ source.wire keyword.operator.arrow.wire
+#                    ^ source.wire
+#                     ^^^^^ source.wire constant.numeric.integer.decimal.wire
+#                          ^ source.wire punctuation.separator.comma.wire
+>        _ => 0xff_ff,
+#^^^^^^^^ source.wire
+#        ^ source.wire variable.language.wildcard.wire
+#         ^ source.wire
+#          ^^ source.wire keyword.operator.arrow.wire
+#            ^ source.wire
+#             ^^^^^^^ source.wire constant.numeric.integer.hexadecimal.wire
+#                    ^ source.wire punctuation.separator.comma.wire
+>    };
+#^^^^ source.wire
+#    ^ source.wire punctuation.section.braces.wire
+#     ^ source.wire punctuation.terminator.statement.wire
+>    assume m != 0;
+#^^^^ source.wire
+#    ^^^^^^ source.wire keyword.other.assume.wire
+#          ^ source.wire
+#           ^ source.wire variable.other.wire
+#            ^ source.wire
+#             ^^ source.wire keyword.operator.comparison.wire
+#               ^ source.wire
+#                ^ source.wire constant.numeric.integer.decimal.wire
+#                 ^ source.wire punctuation.terminator.statement.wire
+>    cover k >= 1;
+#^^^^ source.wire
+#    ^^^^^ source.wire keyword.other.cover.wire
+#         ^ source.wire
+#          ^ source.wire variable.other.wire
+#           ^ source.wire
+#            ^^ source.wire keyword.operator.comparison.wire
+#              ^ source.wire
+#               ^ source.wire constant.numeric.integer.decimal.wire
+#                ^ source.wire punctuation.terminator.statement.wire
+>    let w: Index<8> = 0;
+#^^^^ source.wire
+#    ^^^ source.wire keyword.declaration.let.wire
+#       ^ source.wire
+#        ^ source.wire variable.other.wire
+#         ^ source.wire punctuation.separator.colon.wire
+#          ^ source.wire
+#           ^^^^^ source.wire support.type.primitive.wire
+#                ^ source.wire punctuation.definition.generic.begin.wire
+#                 ^ source.wire constant.numeric.integer.decimal.wire
+#                  ^ source.wire punctuation.definition.generic.end.wire
+#                   ^ source.wire
+#                    ^ source.wire keyword.operator.assignment.wire
+#                     ^ source.wire
+#                      ^ source.wire constant.numeric.integer.decimal.wire
+#                       ^ source.wire punctuation.terminator.statement.wire
+>    comb {
+#^^^^ source.wire
+#    ^^^^ source.wire keyword.declaration.comb.wire
+#        ^ source.wire
+#         ^ source.wire punctuation.section.braces.wire
+>        y = 0;
+#^^^^^^^^ source.wire
+#        ^ source.wire variable.other.wire
+#         ^ source.wire
+#          ^ source.wire keyword.operator.assignment.wire
+#           ^ source.wire
+#            ^ source.wire constant.numeric.integer.decimal.wire
+#             ^ source.wire punctuation.terminator.statement.wire
+>    }
+#^^^^ source.wire
+#    ^ source.wire punctuation.section.braces.wire
+>}
+#^ source.wire punctuation.section.braces.wire
+>

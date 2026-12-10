@@ -1,0 +1,155 @@
+{
+  "name": "wire",
+  "displayName": "Wire",
+  "description": "The Wire hardware description language: highlighting and the `wire lsp` language server.",
+  "version": "0.1.0",
+  "publisher": "wire-lang",
+  "license": "MIT",
+  "type": "module",
+  "author": "Luka Dornhecker",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wire-lang/vscode-wire"
+  },
+  "homepage": "https://wire-lang.org",
+  "bugs": "https://github.com/wire-lang/vscode-wire/issues",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "keywords": [
+    "wire",
+    "hdl",
+    "hardware",
+    "fpga",
+    "verilog"
+  ],
+  "main": "./dist/extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In a workspace you do not trust, `wire.server.path` is read from your user settings only.",
+      "restrictedConfigurations": [
+        "wire.server.path"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "wire",
+        "aliases": [
+          "Wire",
+          "wire"
+        ],
+        "extensions": [
+          ".wire"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/file.svg",
+          "dark": "./images/file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "wire",
+        "scopeName": "source.wire",
+        "path": "./syntaxes/wire.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Wire",
+      "properties": {
+        "wire.server.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The `wire` executable to run as the language server. A relative path is relative to the first workspace folder. When empty, the extension runs the `wire` on your login shell's `PATH`, else one it downloads from the latest release."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[wire]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": false,
+        "editor.formatOnSave": true
+      }
+    },
+    "commands": [
+      {
+        "command": "wire.restartServer",
+        "title": "Restart Language Server",
+        "category": "Wire"
+      },
+      {
+        "command": "wire.showOutput",
+        "title": "Show Output",
+        "category": "Wire"
+      }
+    ],
+    "problemPatterns": [
+      {
+        "name": "wire",
+        "regexp": "^(.+?):(\\d+):(\\d+): (error)(?:\\[(\\w+)\\])?: (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "code": 5,
+        "message": 6
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "wire",
+        "label": "Wire",
+        "owner": "wire-task",
+        "source": "wire",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": "$wire"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle -- --minify",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.cjs --external:vscode --format=cjs --platform=node --target=node20 --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test test/unit/*.test.ts",
+    "test:grammar": "vscode-tmgrammar-snap --scope source.wire --grammar syntaxes/wire.tmLanguage.json \"test/grammar/*.wire\"",
+    "test:integration": "npm run bundle && esbuild test/integration/*.test.ts --bundle --outdir=out/integration --format=cjs --platform=node --external:vscode --out-extension:.js=.cjs && vscode-test",
+    "check:grammar": "node scripts/check-grammar.ts",
+    "test": "npm run typecheck && npm run test:unit && npm run test:grammar",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.0",
+    "@types/vscode": "~1.91.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
+    "typescript": "^7.0.2",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1",
+    "vscode-tmgrammar-test": "^0.1.3"
+  },
+  "overrides": {
+    "mocha": "^11.8.0"
+  }
+}

@@ -1,0 +1,3 @@
+module Top(a: in u<8>) -> (y: out u<8>) {
+    y = nope;
+}
