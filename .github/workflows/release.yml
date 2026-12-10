@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  # The Marketplace's trusted publishing exchanges the run's OIDC token.
+  id-token: write
 
 jobs:
   release:
@@ -39,9 +41,7 @@ jobs:
       - run: npx vsce package --out "$VSIX"
 
       - name: Publish on the Visual Studio Marketplace
-        run: npx vsce publish --skip-duplicate --packagePath "$VSIX"
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx vsce publish --oidc --skip-duplicate --packagePath "$VSIX"
 
       - name: Publish on Open VSX
         run: npx ovsx publish --skip-duplicate "$VSIX"

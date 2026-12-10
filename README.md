@@ -63,7 +63,7 @@ npm run check:grammar -- ../wire   # checks the grammar against a compiler check
 
 `npx vscode-tmgrammar-snap --scope source.wire --grammar syntaxes/wire.tmLanguage.json "test/grammar/*.wire" --updateSnapshot` rewrites the scope snapshots after a change to the grammar. Review the diff before you commit it.
 
-Publishing needs two repository secrets: `VSCE_PAT`, a token of the `wire-lang` publisher on the Visual Studio Marketplace, and `OVSX_PAT`, an Open VSX token of the `wire-lang` namespace.
+Publishing on the Visual Studio Marketplace uses trusted publishing: the `wire-lang` publisher has a policy for this repository's `release.yml`, so it needs no secret. Open VSX needs the repository secret `OVSX_PAT`, a token of the `wire-lang` namespace.
 
 ## License
 
