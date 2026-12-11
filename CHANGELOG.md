@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The `.wire` file icon lines up with the icons of the default file icon theme.
+
 ## 0.1.0
 
 - Highlighting for `.wire` files, with comments, brackets, auto-closing pairs and indentation.

@@ -2,7 +2,7 @@
   "name": "wire",
   "displayName": "Wire",
   "description": "The Wire hardware description language: highlighting and the `wire lsp` language server.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "wire-lang",
   "license": "MIT",
   "type": "module",
